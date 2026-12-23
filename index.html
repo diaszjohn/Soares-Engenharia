@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090e15" />
+  <meta
+    name="description"
+    content="Soares Engenharia — Eng° Nathanael Soares. Projetos elétricos, subestações, energia solar, EMUC, laudos e consultorias com ART."
+  />
+
+  <title>Soares Engenharia · Eng° Nathanael Soares</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css?v=19" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#atuacao">Atuação</a>
+        <a href="#obras">Obras</a>
+        <a href="#como-funciona">Processo</a>
+        <a href="#engenheiro">O engenheiro</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+
+      <a
+        href="https://wa.me/5586999999999?text=Ol%C3%A1%2C%20Eng%C2%B0%20Nathanael!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20el%C3%A9trico."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-nav"
+      >
+        <span>Falar agora</span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO 3 COLUNAS -->
+    <section id="topo" class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Anel técnico + raio em SVG no fundo (parallax no mouse) -->
+      <svg class="hero-ring" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="ringFade" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#69b1f0" stop-opacity="0.28" />
+            <stop offset="65%" stop-color="#3a8ad1" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#090e15" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="320" cy="320" r="296" stroke="#3a8ad1" stroke-width="1" stroke-dasharray="4 10" opacity="0.34" />
+        <circle cx="320" cy="320" r="244" stroke="#69b1f0" stroke-width="1" opacity="0.2" />
+        <circle cx="320" cy="320" r="196" fill="url(#ringFade)" />
+        <path
+          d="M356 112 L252 332 H324 L286 528 L402 288 H332 L356 112 Z"
+          fill="#3a8ad1"
+          fill-opacity="0.14"
+          stroke="#69b1f0"
+          stroke-opacity="0.28"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <div class="container hero-3col">
+        <!-- Coluna 1 (Esquerda) -->
+        <div class="hero-col-left">
+          <h1 class="hero-title">
+            SOARES<br /><span>ENGENHARIA</span>
+          </h1>
+          <p class="hero-sub">
+            Eng° Nathanael Soares · Projetos elétricos, subestações, energia solar, EMUC, laudos e consultorias.
+          </p>
+          <a
+            href="https://wa.me/5586999999999?text=Ol%C3%A1%2C%20Eng%C2%B0%20Nathanael!%20Gostaria%20de%20conversar%20sobre%20um%20servi%C3%A7o%20de%20engenharia%20el%C3%A9trica."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary hero-cta"
+          >
+            <span>Falar com o engenheiro</span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
+
+        <!-- Coluna 2 (Centro): Nathanael -->
+        <div class="hero-col-center">
+          <div class="hero-photo-wrap">
+            <img
+              src="img/nathanael.png"
+              alt="Eng° Nathanael Soares - Soares Engenharia"
+              class="hero-photo"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <!-- Coluna 3 (Direita): Balões Liquid Glass -->
+        <div class="hero-col-right">
+          <div class="glass-stack">
+            <div class="glass-pill glass-pill--1">
+              <span class="glass-label">Registro ativo</span>
+              <strong class="glass-value tabular">CREA [preencher]</strong>
+            </div>
+
+            <div class="glass-pill glass-pill--2">
+              <span class="glass-label">Responsabilidade</span>
+              <strong class="glass-value">Projetos &amp; Laudos com ART</strong>
+            </div>
+
+            <div class="glass-pill glass-pill--3">
+              <span class="glass-label">Especialidades</span>
+              <strong class="glass-value">Subestações · Solar · EMUC</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÁREAS DE ATUAÇÃO -->
+    <section id="atuacao" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Áreas de atuação</h2>
+          <p>Soluções técnicas completas em engenharia elétrica, da concepção à aprovação junto à concessionária.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-num tabular">01</span>
+            <h3>Projetos Elétricos</h3>
+            <p>Dimensionamento residencial, comercial e industrial dentro das normas vigentes, com emissão de ART.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num tabular">02</span>
+            <h3>Subestações</h3>
+            <p>Projeto, adequação e comissionamento de subestações aéreas e abrigadas em média tensão.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num tabular">03</span>
+            <h3>Energia Solar</h3>
+            <p>Estudo de viabilidade, projeto fotovoltaico e homologação junto à concessionária de energia.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num tabular">04</span>
+            <h3>EMUC</h3>
+            <p>Entrada de Múltiplas Unidades Consumidoras para condomínios, galerias e prédios comerciais.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num tabular">05</span>
+            <h3>Laudos Técnicos</h3>
+            <p>Inspeções termográficas, SPDA, aterramento e laudos de conformidade elétrica com ART.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num tabular">06</span>
+            <h3>Consultorias</h3>
+            <p>Diagnóstico de consumo, correção de fator de potência e acompanhamento técnico de obras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS EXECUTADOS -->
+    <section id="obras" class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Projetos executados</h2>
+          <p>Obras reais assinadas e acompanhadas em campo pelo Eng° Nathanael Soares.</p>
+        </div>
+
+        <div class="works-grid" id="obras-grid">
+          <!-- Obra 01 (2 fotos -> carrossel) -->
+          <article class="work-card" data-obra="01">
+            <div class="work-media">
+              <div class="work-carousel" data-carousel>
+                <div class="work-track">
+                  <img
+                    src="img/trt-capa.jpg"
+                    alt="Subestação do TRT 22ª Região — execução em campo em Parnaíba - PI"
+                    loading="lazy"
+                  />
+                  <img
+                    src="img/trt-transformador.jpg"
+                    alt="Subestação do TRT 22ª Região — transformador TRAEL em Parnaíba - PI"
+                    loading="lazy"
+                  />
+                </div>
+                <button type="button" class="work-nav prev" aria-label="Foto anterior">‹</button>
+                <button type="button" class="work-nav next" aria-label="Próxima foto">›</button>
+                <div class="work-dots" aria-hidden="true">
+                  <span class="is-active"></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-tag">Obra pública · Parnaíba - PI</span>
+              <h3>Subestação do TRT 22ª Região</h3>
+              <p>
+                Estudo de demanda e carga, dimensionamento de proteção em Média e Baixa Tensão, laudo de aterramento e acompanhamento em campo conforme projeto aprovado e normas da concessionária.
+              </p>
+            </div>
+          </article>
+
+          <!-- Obra 02 (1 foto -> card fixo) -->
+          <article class="work-card" data-obra="02">
+            <div class="work-media">
+              <img
+                src="img/parnauto-capa.jpg"
+                alt="Ampliação Fotovoltaica na Parnauto em Chapadinha - MA"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <span class="work-tag">Energia Solar · Chapadinha - MA</span>
+              <h3>Ampliação Fotovoltaica — Parnauto</h3>
+              <p>
+                Sistema original de 68 módulos ampliado com mais 62 novos painéis (130 módulos no total), envolvendo compatibilização de inversores, análise da estrutura do telhado, padrão de entrada e readequação da proteção elétrica.
+              </p>
+            </div>
+          </article>
+
+          <!-- Obra 03 (2 fotos -> carrossel) -->
+          <article class="work-card" data-obra="03">
+            <div class="work-media">
+              <div class="work-carousel" data-carousel>
+                <div class="work-track">
+                  <img
+                    src="img/porto-75kva-capa.jpg"
+                    alt="Subestação Aérea 75 kVA — poste com transformador em Porto - PI"
+                    loading="lazy"
+                  />
+                  <img
+                    src="img/porto-75kva-quadro.jpg"
+                    alt="Subestação Aérea 75 kVA — quadro e proteção geral em Porto - PI"
+                    loading="lazy"
+                  />
+                </div>
+                <button type="button" class="work-nav prev" aria-label="Foto anterior">‹</button>
+                <button type="button" class="work-nav next" aria-label="Próxima foto">›</button>
+                <div class="work-dots" aria-hidden="true">
+                  <span class="is-active"></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-tag">Subestação · Porto - PI</span>
+              <h3>Subestação Aérea 75 kVA — Supermercado</h3>
+              <p>
+                Do projeto à execução e homologação completa de subestação aérea de 75 kVA para atendimento comercial, incluindo padrão de entrada e quadro de medição/proteção.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Como funciona</h2>
+          <p>Atendimento direto, sem burocracia e com clareza em cada etapa.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num tabular">01</span>
+            <h3>Diagnóstico inicial</h3>
+            <p>Conversa direta com o engenheiro para entender a necessidade, carga instalada e prazos do seu projeto.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num tabular">02</span>
+            <h3>Proposta técnica</h3>
+            <p>Escopo claro, cronograma de entrega e investimento detalhado antes de iniciar qualquer trabalho.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num tabular">03</span>
+            <h3>Projeto &amp; ART</h3>
+            <p>Desenvolvimento normatizado, emissão de ART e suporte completo até a aprovação ou entrega da obra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE O ENGENHEIRO -->
+    <section id="engenheiro" class="section section--alt">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2>Eng° Nathanael Soares</h2>
+          <p>
+            À frente da Soares Engenharia, atua diretamente em cada projeto, laudo e consultoria — garantindo rigor técnico, conformidade normativa e atendimento próximo do início ao fim.
+          </p>
+          <p>
+            Experiência prática em projetos de baixa e média tensão, subestações, sistemas fotovoltaicos e adequações junto à concessionária.
+          </p>
+        </div>
+        <div class="about-meta">
+          <div class="meta-row">
+            <span>Registro</span>
+            <strong class="tabular">CREA [preencher]</strong>
+          </div>
+          <div class="meta-row">
+            <span>Atuação</span>
+            <strong>Projetos · Laudos · Consultoria</strong>
+          </div>
+          <div class="meta-row">
+            <span>Responsabilidade</span>
+            <strong>Emissão de ART</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÚVIDAS FREQUENTES -->
+    <section id="duvidas" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <h2>Dúvidas frequentes</h2>
+        </div>
+
+        <details class="faq-item">
+          <summary>Os projetos e laudos acompanham ART?</summary>
+          <p>Sim. Todo projeto elétrico, subestação, sistema solar ou laudo técnico é entregue com a respectiva Anotação de Responsabilidade Técnica (ART).</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Vocês fazem a homologação junto à concessionária?</summary>
+          <p>Sim, acompanhamos todo o processo de protocolo, análise e aprovação junto à distribuidora de energia.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Como solicitar um orçamento?</summary>
+          <p>Basta clicar em “Falar com o engenheiro” para iniciar uma conversa direta pelo WhatsApp com os detalhes da sua necessidade.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SOARES ENGENHARIA</strong>
+        <p>Eng° Nathanael Soares · Projetos, Subestações e Energia Solar</p>
+      </div>
+      <a
+        href="https://wa.me/5586999999999?text=Ol%C3%A1%2C%20Eng%C2%B0%20Nathanael!"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-nav"
+      >
+        <span>Falar no WhatsApp</span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
