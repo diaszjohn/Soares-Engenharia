@@ -11,14 +11,19 @@
 
   <title>Soares Engenharia · Eng° Nathanael Soares</title>
 
+  <link rel="icon" type="image/png" sizes="32x32" href="img/ns-logo.png?v=1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="img/ns-logo.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="img/ns-logo.png?v=1" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
+  <link rel="preload" as="image" href="img/nathanael.webp" fetchpriority="high" />
 
-  <link rel="stylesheet" href="css/style.css?v=19" />
+  <link rel="stylesheet" href="css/style.css?v=23" />
 </head>
 <body>
   <header class="topbar">
@@ -49,28 +54,29 @@
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="hero-glow" aria-hidden="true"></div>
 
-      <!-- Anel técnico + raio em SVG no fundo (parallax no mouse) -->
+      <!-- Anel técnico em SVG no fundo (sem raio) -->
       <svg class="hero-ring" viewBox="0 0 640 640" fill="none" aria-hidden="true">
         <defs>
           <radialGradient id="ringFade" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#69b1f0" stop-opacity="0.28" />
-            <stop offset="65%" stop-color="#3a8ad1" stop-opacity="0.14" />
+            <stop offset="0%" stop-color="#69b1f0" stop-opacity="0.22" />
+            <stop offset="65%" stop-color="#3a8ad1" stop-opacity="0.12" />
             <stop offset="100%" stop-color="#090e15" stop-opacity="0" />
           </radialGradient>
         </defs>
         <circle cx="320" cy="320" r="296" stroke="#3a8ad1" stroke-width="1" stroke-dasharray="4 10" opacity="0.34" />
         <circle cx="320" cy="320" r="244" stroke="#69b1f0" stroke-width="1" opacity="0.2" />
         <circle cx="320" cy="320" r="196" fill="url(#ringFade)" />
-        <path
-          d="M356 112 L252 332 H324 L286 528 L402 288 H332 L356 112 Z"
-          fill="#3a8ad1"
-          fill-opacity="0.14"
-          stroke="#69b1f0"
-          stroke-opacity="0.28"
-          stroke-width="1.5"
-          stroke-linejoin="round"
-        />
       </svg>
+
+      <!-- Logo NS azul em PNG dentro do anel, com fade e parallax -->
+      <img
+        src="img/logoazul.png"
+        alt=""
+        class="hero-bg-logo"
+        aria-hidden="true"
+        loading="eager"
+        decoding="async"
+      />
 
       <div class="container hero-3col">
         <!-- Coluna 1 (Esquerda) -->
@@ -96,10 +102,12 @@
         <div class="hero-col-center">
           <div class="hero-photo-wrap">
             <img
-              src="img/nathanael.png"
+              src="img/nathanael.webp"
               alt="Eng° Nathanael Soares - Soares Engenharia"
               class="hero-photo"
+              loading="eager"
               fetchpriority="high"
+              decoding="sync"
             />
           </div>
         </div>
