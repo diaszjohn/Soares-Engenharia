@@ -1,32 +1,40 @@
-const root = document.documentElement;
-let targetMx = 0;
-let targetMy = 0;
-let currentMx = 0;
-let currentMy = 0;
+// Movimento da primeira tela: só com mouse, e parado quando nada muda
+const hero = document.querySelector(".hero");
+const withMouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function updateParallax() {
-  currentMx += (targetMx - currentMx) * 0.08;
-  currentMy += (targetMy - currentMy) * 0.08;
+if (hero && withMouse.matches && !lessMotion.matches) {
+  let targetMx = 0;
+  let targetMy = 0;
+  let mx = 0;
+  let my = 0;
+  let frame = 0;
 
-  root.style.setProperty("--mx", currentMx.toFixed(4));
-  root.style.setProperty("--my", currentMy.toFixed(4));
+  const draw = () => {
+    mx += (targetMx - mx) * 0.08;
+    my += (targetMy - my) * 0.08;
+    const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+    hero.style.setProperty("--mx", mx.toFixed(4));
+    hero.style.setProperty("--my", my.toFixed(4));
+    hero.style.setProperty("--p", p.toFixed(4));
+    const moving = Math.abs(targetMx - mx) > 0.001 || Math.abs(targetMy - my) > 0.001;
+    frame = moving ? requestAnimationFrame(draw) : 0;
+  };
+  const wake = () => {
+    if (!frame) frame = requestAnimationFrame(draw);
+  };
 
-  const scrollRatio = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
-  root.style.setProperty("--p", scrollRatio.toFixed(4));
-
-  requestAnimationFrame(updateParallax);
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      targetMx = (e.clientX / window.innerWidth) * 2 - 1;
+      targetMy = (e.clientY / window.innerHeight) * 2 - 1;
+      wake();
+    },
+    { passive: true }
+  );
+  window.addEventListener("scroll", wake, { passive: true });
 }
-
-window.addEventListener(
-  "pointermove",
-  (e) => {
-    targetMx = (e.clientX / window.innerWidth) * 2 - 1;
-    targetMy = (e.clientY / window.innerHeight) * 2 - 1;
-  },
-  { passive: true }
-);
-
-updateParallax();
 
 // Fade-in e Fade-out bidirecional no scroll
 const revealTargets = document.querySelectorAll(

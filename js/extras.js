@@ -70,3 +70,68 @@ function energize() {
 window.addEventListener("scroll", energize, { passive: true });
 window.addEventListener("resize", energize);
 energize();
+
+// Carrosséis no celular (áreas de atuação e obras)
+const phoneView = window.matchMedia("(max-width: 639px)");
+document.querySelectorAll(".services-grid, .works-grid").forEach((grid) => {
+  const cards = [...grid.children];
+  const nav = document.createElement("div");
+  nav.className = "swipe-dots";
+  const dots = cards.map((card, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Ver item ${i + 1} de ${cards.length}`);
+    dot.addEventListener("click", () =>
+      grid.scrollTo({ left: card.offsetLeft - (grid.clientWidth - card.offsetWidth) / 2 - grid.offsetLeft, behavior: "smooth" })
+    );
+    nav.append(dot);
+    return dot;
+  });
+  if (phoneView.matches) {
+    grid.tabIndex = 0;
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-label", "Arraste para o lado para ver mais");
+  }
+  grid.after(nav);
+
+  const mark = () => {
+    const box = grid.getBoundingClientRect();
+    const middle = box.left + box.width / 2;
+    const distance = (c) => Math.abs(c.getBoundingClientRect().left + c.offsetWidth / 2 - middle);
+    let active = cards.reduce((best, c, i) => (distance(c) < distance(cards[best]) ? i : best), 0);
+    if (grid.scrollLeft <= 2) active = 0;
+    else if (grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2) active = cards.length - 1;
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
+  };
+  grid.addEventListener("scroll", mark, { passive: true });
+  mark();
+
+  if (phoneView.matches && "IntersectionObserver" in window) {
+    grid.classList.add("reveal");
+    new IntersectionObserver(
+      ([entry]) => grid.classList.toggle("is-visible", entry.isIntersecting),
+      { threshold: 0.08 }
+    ).observe(grid);
+  }
+});
+
+// No celular, tocar na foto da obra mostra a próxima
+document.querySelectorAll(".works-grid [data-carousel]").forEach((carousel) => {
+  carousel.querySelector(".work-track").addEventListener("click", () => {
+    if (phoneView.matches) carousel.querySelector(".next").click();
+  });
+});
+
+// Barra de ações no celular: sai da frente no orçamento e no rodapé
+const actionBar = document.querySelector(".action-bar");
+if (actionBar && "IntersectionObserver" in window) {
+  const covering = new Set();
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((x) => (x.isIntersecting ? covering.add(x.target) : covering.delete(x.target)));
+      actionBar.classList.toggle("is-hidden", covering.size > 0);
+    },
+    { threshold: 0, rootMargin: "0px 0px -25% 0px" }
+  );
+  document.querySelectorAll("#quote-form, .footer, .hero-actions").forEach((el) => watcher.observe(el));
+}
